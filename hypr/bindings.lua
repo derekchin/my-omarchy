@@ -138,7 +138,3 @@ for workspace = 1, 9 do
 	)
 end
 
--- OmaKeys: Vimac-style click hints + keyboard grid mouse.
--- Requires `omakeys daemon` (started from autostart.lua).
-o.bind("ALT + SEMICOLON", "OmaKeys hints", home_bin .. "/omakeys hints")
-o.bind("ALT + SHIFT + SEMICOLON", "OmaKeys grid", home_bin .. "/omakeys toggle")

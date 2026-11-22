@@ -1,0 +1,7 @@
+{
+  "id": "keyd-remap",
+  "type": "command",
+  "exec": "~/.local/bin/keyd-remap-toggle bar",
+  "interval": 5,
+  "onClick": "~/.local/bin/keyd-remap-toggle toggle"
+}

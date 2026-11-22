@@ -34,8 +34,6 @@ Alt runs the window actions. Omarchy's Super workspace and arrow-focus bindings 
 | Alt+- / Alt+= | Shrink or grow width. Same direction on the left and the right. |
 | Alt+, | Maximize. The bar and gaps stay. |
 | Alt+/ | Zoom back out, then flip the split |
-| Alt+; | [OmaKeys](https://github.com/maietta/omakeys) click hints |
-| Alt+Shift+; | OmaKeys grid |
 
 `bin/hypr-resize-smart` exists because a Hyprland resize delta grows a window on one side of a split and shrinks it on the other. The bindings force the width axis. The script can also do `smart`, `height`, and `smart-opposite`.
 
@@ -44,12 +42,15 @@ Alt+, maximizes and keeps the bar and gaps. Alt+/ clears that maximize, then fli
 ## Layout
 
 ```
-keyd/default.conf     # /etc/keyd/default.conf
-keyd/app.conf         # ~/.config/keyd/app.conf
-hypr/bindings.lua     # ~/.config/hypr/bindings.lua
-hypr/autostart.lua    # ~/.config/hypr/autostart.lua
-bin/hypr-resize-smart # ~/.local/bin/hypr-resize-smart
-archive/bindings.conf # old app-launcher map, not loaded
+keyd/default.conf                # /etc/keyd/default.conf
+keyd/app.conf                    # ~/.config/keyd/app.conf
+hypr/bindings.lua                # ~/.config/hypr/bindings.lua
+hypr/autostart.lua               # ~/.config/hypr/autostart.lua
+bin/hypr-resize-smart            # ~/.local/bin/hypr-resize-smart
+bin/keyd-remap-toggle            # ~/.local/bin/keyd-remap-toggle
+omarchy-config/omarchy-menu.jsonc      # ~/.config/omarchy/extensions/omarchy-menu.jsonc
+omarchy-config/shell-keyd-remap.json   # bar module, merged into ~/.config/omarchy/shell.json
+docs/key-remap-toggle.md         # how the Cmd/Super remap toggle works
 ```
 
 Paths in the Lua files use `$HOME/.local/bin`.
@@ -70,7 +71,5 @@ sudo systemctl enable --now keyd
 sudo keyd reload
 hyprctl reload
 ```
-
-OmaKeys is separate. Build [maietta/omakeys](https://github.com/maietta/omakeys) and install the release binary as `~/.local/bin/omakeys`. The autostart line starts `omakeys daemon` with Hyprland. Skip that line, and the Alt+; binds, if you do not want it.
 
 `hyprctl configerrors` should print nothing after the reload.

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Toggle the keyd key remap on/off (system keyd.service + user keyd-application-mapper).
+#
+# Usage: keyd-remap-toggle [status|on|off|toggle]   (default: toggle)
+#
+# "off" stops keyd so the keyboard behaves normally; "on" starts it again.
+# Needs passwordless sudo for: systemctl start|stop keyd  (see README note below).
+set -u
+
+action="${1:-toggle}"
+
+sys_active() { systemctl is-active --quiet keyd.service; }
+user_active() { systemctl --user is-active --quiet keyd-application-mapper.service; }
+
+is_on() { sys_active; }
+
+notify() {
+  command -v notify-send >/dev/null 2>&1 && notify-send -a "Key remap" "$1" 2>/dev/null
+  echo "$1"
+}
+
+set_remap() {
+  local want="$1"   # start | stop
+  if ! sudo -n systemctl "$want" keyd.service; then
+    notify "Key remap: sudo needs a passwordless rule for systemctl $want keyd"
+    return 1
+  fi
+  systemctl --user "$want" keyd-application-mapper.service 2>/dev/null
+}
+
+case "$action" in
+  status)
+    if is_on; then echo "on"; else echo "off"; fi
+    ;;
+  bar)
+    # JSON for the Omarchy bar command module.
+    if is_on; then
+      printf '{"text":"CMD","tooltip":"Key remap on (Super/Caps as Cmd)\\nClick to turn off","class":"on"}\n'
+    else
+      printf '{"text":"NRM","tooltip":"Key remap off (normal keys)\\nClick to turn on","class":"off"}\n'
+    fi
+    ;;
+  on)
+    set_remap start && notify "Key remap on"
+    ;;
+  off)
+    set_remap stop && notify "Key remap off"
+    ;;
+  toggle)
+    if is_on; then
+      set_remap stop && notify "Key remap off"
+    else
+      set_remap start && notify "Key remap on"
+    fi
+    ;;
+  *)
+    echo "Usage: $(basename "$0") [status|on|off|toggle]" >&2
+    exit 2
+    ;;
+esac
