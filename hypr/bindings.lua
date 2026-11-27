@@ -14,13 +14,8 @@
 
 local home_bin = (os.getenv("HOME") or "") .. "/.local/bin"
 
--- Restore Omarchy menu on Super+/ (pre-4.0 custom binding).
--- Default SUPER+SLASH was monitor scaling up.
-hl.unbind("SUPER + SLASH")
-o.bind("SUPER + SLASH", "Omarchy menu", "omarchy-menu toggle")
-
--- Later pre-4.0 override used Ctrl+/ instead of Super+/.
-o.bind("CTRL + SLASH", "Omarchy menu", "omarchy-menu toggle")
+-- Super+/ opens omacast. keyd turns the Meta key into Ctrl, so the press
+-- arrives as Ctrl+/. The bind lives in hypr/omacast.lua.
 
 -- Add a new binding.
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
@@ -118,8 +113,7 @@ o.bind("ALT + SLASH", "Zoom out and flip split", zoom_out_and_flip_split)
 -- Limitation: Super+Shift+* shortcuts cannot be typed with Shift used in the Super stand-in.
 o.bind("CTRL + ALT + SHIFT + W", "Close window", hl.dsp.window.close())
 o.bind("CTRL + ALT + SHIFT + RETURN", "Terminal", { omarchy = "terminal" })
-o.bind("CTRL + ALT + SHIFT + SPACE", "Omarchy menu", "omarchy-menu toggle")
-o.bind("CTRL + ALT + SHIFT + SLASH", "Omarchy menu", "omarchy-menu toggle")
+-- Ctrl+Alt+Shift+Space and Ctrl+Alt+Shift+/ open omacast. Those binds live in hypr/omacast.lua.
 o.bind("CTRL + ALT + SHIFT + L", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 o.bind("CTRL + ALT + SHIFT + F", "Full screen", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 o.bind("CTRL + ALT + SHIFT + T", "Toggle window floating/tiling", hl.dsp.window.float({ action = "toggle" }))

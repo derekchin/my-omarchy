@@ -16,7 +16,7 @@ In a terminal, Command+C and Command+V become Ctrl+Shift+C and Ctrl+Shift+V. Gho
 
 Meta never reaches Hyprland, because keyd owns it. Hold Ctrl+Alt+Shift, then the key you would have pressed with Super. keyd also emits Meta for that chord, and Hyprland binds the chord itself so the action still runs when the translation does not.
 
-Close the focused window with Ctrl+Alt+Shift+W. The same chord opens a terminal (Return), the Omarchy menu (Space or `/`), a workspace (1–9), and the usual focus, fullscreen, float, scratchpad, and layout keys.
+Close the focused window with Ctrl+Alt+Shift+W. The same chord opens a terminal (Return), omacast (Space or `/`), a workspace (1–9), and the usual focus, fullscreen, float, scratchpad, and layout keys. The thumb key plus `/` also opens omacast, because keyd turns that press into Ctrl+/. See [docs/omacast.md](docs/omacast.md).
 
 Super+Shift shortcuts cannot be typed this way. Shift is already part of the stand-in.
 
@@ -45,12 +45,14 @@ Alt+, maximizes and keeps the bar and gaps. Alt+/ clears that maximize, then fli
 keyd/default.conf                # /etc/keyd/default.conf
 keyd/app.conf                    # ~/.config/keyd/app.conf
 hypr/bindings.lua                # ~/.config/hypr/bindings.lua
+hypr/omacast.lua                 # ~/.config/hypr/omacast.lua
 hypr/autostart.lua               # ~/.config/hypr/autostart.lua
 bin/hypr-resize-smart            # ~/.local/bin/hypr-resize-smart
 bin/keyd-remap-toggle            # ~/.local/bin/keyd-remap-toggle
 omarchy-config/omarchy-menu.jsonc      # ~/.config/omarchy/extensions/omarchy-menu.jsonc
 omarchy-config/shell-keyd-remap.json   # bar module, merged into ~/.config/omarchy/shell.json
 docs/key-remap-toggle.md         # how the Cmd/Super remap toggle works
+docs/omacast.md                  # omacast as the launcher, on Super+/
 ```
 
 Paths in the Lua files use `$HOME/.local/bin`.
